@@ -1,0 +1,116 @@
+.experience {
+  position: relative;
+  z-index: 2;
+}
+
+.experience-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 3rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20px;
+  height: 100%;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -3rem;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-color);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.timeline-item.active .timeline-dot,
+.timeline-item:hover .timeline-dot {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+.timeline-content {
+  padding: 2rem;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.timeline-item.active .timeline-content,
+.timeline-item:hover .timeline-content {
+  border-left-color: var(--neon-blue);
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.timeline-year {
+  display: inline-block;
+  padding: 0.3rem 1rem;
+  background: rgba(138, 43, 226, 0.1);
+  color: var(--neon-purple);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(138, 43, 226, 0.2);
+}
+
+.timeline-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.timeline-content p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .timeline {
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    left: 10px;
+  }
+  .timeline-dot {
+    left: -2rem;
+    width: 30px;
+    height: 30px;
+  }
+  .timeline-dot svg {
+    width: 14px;
+    height: 14px;
+  }
+  .timeline-content {
+    padding: 1.5rem;
+  }
+}
