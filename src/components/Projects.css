@@ -5,19 +5,71 @@
 
 .projects-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 3rem;
 }
 
 .project-card {
-  padding: 2.5rem;
+  padding: 3rem;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  transition: all 0.4s ease;
+  transition: transform 0.15s ease-out, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+
+  --glow-x: 50%;
+  --glow-y: 50%;
 }
 
+/* Animated gradient border */
+.project-card-border {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: var(--card-gradient);
+  border-radius: inherit;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.project-card:hover .project-card-border {
+  opacity: 1;
+  animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Inner glow that follows cursor */
+.project-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle 200px at var(--glow-x) var(--glow-y),
+    rgba(0, 240, 255, 0.08),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.project-card:hover .project-glow {
+  opacity: 1;
+}
+
+/* Top accent line */
 .project-card::before {
   content: '';
   position: absolute;
@@ -25,39 +77,64 @@
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+  background: var(--card-gradient);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.4s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 240, 255, 0.1) inset;
-  border-color: rgba(0, 240, 255, 0.3);
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .project-card:hover::before {
   transform: scaleX(1);
 }
 
+.project-card:hover {
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(0, 240, 255, 0.1) inset;
+  border-color: rgba(0, 240, 255, 0.3);
+}
+
 .project-content {
   display: flex;
   flex-direction: column;
   height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.project-number {
+  font-size: 4rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(138, 43, 226, 0.1));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 1rem;
+  user-select: none;
 }
 
 .project-card h3 {
-  font-size: 1.6rem;
+  font-size: 1.7rem;
   margin-bottom: 1rem;
   color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.project-card:hover h3 {
+  background: var(--card-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .project-card p {
   color: var(--text-secondary);
-  line-height: 1.6;
+  line-height: 1.7;
   margin-bottom: 2rem;
   flex-grow: 1;
+  font-size: 1.05rem;
 }
 
 .project-tech {
@@ -69,11 +146,18 @@
 
 .tech-tag {
   font-size: 0.85rem;
-  padding: 0.4rem 0.8rem;
+  padding: 0.4rem 1rem;
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.05);
   color: var(--neon-blue);
   border: 1px solid rgba(0, 240, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.project-card:hover .tech-tag {
+  background: rgba(0, 240, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
 }
 
 .project-links {
@@ -87,4 +171,18 @@
   gap: 0.5rem;
   flex: 1;
   width: 100%;
+}
+
+@media (max-width: 500px) {
+  .projects-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .project-card {
+    padding: 2rem;
+  }
+  
+  .project-number {
+    font-size: 3rem;
+  }
 }

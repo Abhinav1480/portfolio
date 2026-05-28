@@ -13,6 +13,7 @@
   padding-left: 3rem;
 }
 
+/* Animated timeline line that glows */
 .timeline::before {
   content: '';
   position: absolute;
@@ -20,7 +21,19 @@
   left: 20px;
   height: 100%;
   width: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    to bottom,
+    var(--neon-blue),
+    var(--neon-purple),
+    rgba(255, 255, 255, 0.05)
+  );
+  background-size: 100% 200%;
+  animation: timelineFlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes timelineFlow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% 100%; }
 }
 
 .timeline-item {
@@ -46,41 +59,59 @@
   color: var(--text-secondary);
   border: 2px solid rgba(255, 255, 255, 0.1);
   background: var(--bg-color);
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   z-index: 2;
 }
 
+/* Pulsing glow ring on active/hover dots */
 .timeline-item.active .timeline-dot,
 .timeline-item:hover .timeline-dot {
   border-color: var(--neon-blue);
   color: var(--neon-blue);
   box-shadow: 0 0 15px rgba(0, 240, 255, 0.5);
   background: rgba(0, 240, 255, 0.1);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.4), 0 0 20px rgba(0, 240, 255, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.6), 0 0 40px rgba(0, 240, 255, 0.2);
+  }
 }
 
 .timeline-content {
   padding: 2rem;
   border-left: 4px solid transparent;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .timeline-item.active .timeline-content,
 .timeline-item:hover .timeline-content {
   border-left-color: var(--neon-blue);
   transform: translateX(10px);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
 .timeline-year {
   display: inline-block;
   padding: 0.3rem 1rem;
-  background: rgba(138, 43, 226, 0.1);
+  background: rgba(138, 43, 226, 0.12);
   color: var(--neon-purple);
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
   margin-bottom: 1rem;
-  border: 1px solid rgba(138, 43, 226, 0.2);
+  border: 1px solid rgba(138, 43, 226, 0.25);
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover .timeline-year {
+  background: rgba(138, 43, 226, 0.2);
+  box-shadow: 0 0 10px rgba(138, 43, 226, 0.2);
 }
 
 .timeline-content h3 {
