@@ -1,16 +1,42 @@
-# React + Vite
+# Abhinav — Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React portfolio with a 3D globe and particle visuals, animated sections, project cards, experience, skills, and a contact form.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+React 19 and Vite provide the app shell. Three.js, React Three Fiber, and Drei support the 3D visuals; GSAP drives animations. The contact form uses the EmailJS browser SDK. Styling lives in component CSS files.
 
-## React Compiler
+## Run locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use Node.js compatible with the pinned Vite version and npm.
 
-## Expanding the ESLint configuration
+```bash
+npm ci
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL reported by Vite.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | ESLint checks |
+| `npm run build` | Build static output in `dist/` |
+| `npm run preview` | Preview the built site locally |
+
+## Contact configuration
+
+`src/components/Contact.jsx` passes placeholder service ID, template ID, and public key strings to `emailjs.sendForm`. The form cannot send mail until those values and a matching EmailJS template are configured. There is no server-side mail API and no environment-variable-based configuration in this component.
+
+## Source map
+
+- `src/App.jsx`: assembles the portfolio sections.
+- `src/components/`: section components, globe, particles, cursor, and styles.
+- `src/index.css`, `src/App.css`: shared styles.
+- `vite.config.js`: build and deployment base configuration.
+- `public/`: static assets.
+
+## Deployment and checks
+
+Publish the `dist/` directory with a static host and ensure the Vite base path matches the deployment URL. A `deploy` script using `gh-pages` is present; it publishes output remotely, so run it only when intending to publish.
+
+Before deployment, replace personal content as needed, configure the contact form, and verify project links, animations, mobile layout, and form error/success states. There is no automated test script.
